@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <button id="sidebar-toggle" class="sidebar-toggle">☰</button>
+
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="chatbot-icon">🤖</div>
+            <h3>AI Chatbot</h3>
+        </div>
+        <button id="new-chat-btn" class="sidebar-btn">+ New Chat</button>
+        <div class="chats-section">
+            <button id="your-chats-btn" class="sidebar-btn">📂 Your Chats</button>
+            <ul id="chats-dropdown" class="chats-dropdown" style="display: none;"></ul>
+        </div>
+    </div>
+
+    <div class="chat-wrapper">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2 id="chat-title">Chat Session</h2>
+            </div>
+
+            <div id="chat-messages" class="chat-messages">
+                <div class="message bot-message">
+                    <div class="content"><p>Hello! How can I help you today?</p></div>
+                    <div class="message-actions">
+                        <span class="action-icon" title="Read aloud" onclick="readAloud(this.parentElement.previousElementSibling.innerText)">🔊</span>
+                        <span class="action-icon" title="Copy" onclick="copyText(this.parentElement.previousElementSibling.innerText)">📋</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="file-preview-bar" class="file-preview-bar" style="display:none;">
+                <div id="file-preview-content" class="file-preview-content"></div>
+                <button id="file-preview-remove" class="file-preview-remove" title="Remove file">✕</button>
+            </div>
+
+            <div class="chat-input">
+                <input type="text" id="user-input" placeholder="Type your message..." maxlength="500">
+                <button id="mic-btn" class="input-icon" title="Voice input">🎙️</button>
+                <div class="attachment-dropdown">
+                    <button id="attach-btn" class="input-icon" title="Attach file">📎</button>
+                    <div id="attach-options" class="attach-options" style="display: none;">
+                        <button id="photo-btn">📸 Photos</button>
+                        <button id="doc-btn">📄 Documents</button>
+                    </div>
+                </div>
+               
+                <input type="file" id="file-input-image" style="display:none;" accept="image/*">
+                <input type="file" id="file-input-doc"   style="display:none;" accept=".pdf,.doc,.docx,.txt,.csv,.xls,.xlsx,.ppt,.pptx">
+                <button id="stop-button" class="stop-btn" style="display:none;" title="Stop generation">⏹</button>
+                <button id="send-button">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
